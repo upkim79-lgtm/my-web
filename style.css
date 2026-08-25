@@ -56,9 +56,9 @@
   --wrap: 46rem;
 }
 
-/* 다크 — 시스템 설정 (직접 밝게 고른 경우는 제외) */
+/* 다크 — 사용자 시스템 설정을 그대로 따라감 */
 @media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
+  :root{
     --paper:      #191512;
     --paper-2:    #211c17;
     --paper-edge: #322a22;
@@ -77,26 +77,6 @@
                   0 2px 6px -2px rgba(0,0,0,.45);
     --photo:      sepia(18%) saturate(88%) brightness(.86);
   }
-}
-/* 다크 — 버튼으로 직접 고른 경우 */
-:root[data-theme="dark"]{
-  --paper:      #191512;
-  --paper-2:    #211c17;
-  --paper-edge: #322a22;
-  --ink:        #ece3d4;
-  --ink-soft:   #c3b7a5;
-  --ink-faint:  #a29584;
-  --underline:  #e0714f;
-  --underline-ink: #e0714f;
-  --coffee:     #c39a70;
-  --rule:       rgba(236,227,212,.16);
-  --numeral:    rgba(141,129,114,.5);
-  --grain-a:    rgba(255,238,210,.032);
-  --grain-b:    rgba(255,238,210,.026);
-  --rest:       0 2px 8px rgba(0,0,0,.25);
-  --lift:       0 12px 28px -12px rgba(0,0,0,.6),
-                0 2px 6px -2px rgba(0,0,0,.45);
-  --photo:      sepia(18%) saturate(88%) brightness(.86);
 }
 
 /* ── 바탕 ── */
@@ -155,8 +135,8 @@ nav a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--underline)
 
 .right{display:flex;align-items:center;gap:1.1rem;}
 
-/* 동그란 버튼 두 개 — 🌙 과 ☰ */
-#theme,#navbtn{
+/* 동그란 메뉴 버튼 — ☰ */
+#navbtn{
   flex:none;width:2.2rem;height:2.2rem;padding:0;
   display:grid;place-items:center;
   font-size:.98rem;line-height:1;cursor:pointer;
@@ -164,9 +144,8 @@ nav a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--underline)
   border:1px solid var(--paper-edge);border-radius:50%;
   transition:transform .3s cubic-bezier(.2,.7,.3,1),border-color .3s ease,background-color .3s ease;
 }
-#theme:hover,#navbtn:hover{border-color:var(--coffee);background:var(--paper-2);}
-#theme:hover{transform:rotate(-14deg);}
-#theme:focus-visible,#navbtn:focus-visible{outline:2px solid var(--underline);outline-offset:2px;}
+#navbtn:hover{border-color:var(--coffee);background:var(--paper-2);}
+#navbtn:focus-visible{outline:2px solid var(--underline);outline-offset:2px;}
 #navbtn{display:none;font-size:1.05rem;}
 
 /* ── 좁은 화면 : 메뉴를 ☰ 안으로 ── */
@@ -269,12 +248,8 @@ figcaption{
   display:block;width:min(11rem,42vw);height:auto;margin:0 auto;
   mix-blend-mode:multiply;
 }
-:root[data-theme="dark"] .logo{
-  mix-blend-mode:normal;border:1px solid var(--paper-edge);
-  filter:brightness(.9) sepia(10%);
-}
 @media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]) .logo{
+  :root .logo{
     mix-blend-mode:normal;border:1px solid var(--paper-edge);
     filter:brightness(.9) sepia(10%);
   }
@@ -288,7 +263,6 @@ figcaption{
   .rise{opacity:1;transform:none;transition:none;}
   .card{transition:box-shadow .2s ease,border-color .2s ease;}
   .card:hover{transform:none;}
-  #theme,#theme:hover{transition:none;transform:none;}
 }
 
 /* ── 좁은 화면 : 본문을 한 단계 줄이고 행간을 조입니다 ── */
