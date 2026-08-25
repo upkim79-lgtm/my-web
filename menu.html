@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>메뉴판 — 밑줄 책방</title>
+<meta name="description" content="책 대여, 밑줄과 짧은 메모 남기기, 취향 나누기 라운지. 밑줄 책방의 전체 메뉴판입니다.">
+<link rel="icon" href="assets/logo.png">
+<link rel="apple-touch-icon" href="assets/logo.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="밑줄 책방">
+<meta property="og:title" content="메뉴판 — 밑줄 책방">
+<meta property="og:description" content="책 대여, 밑줄과 짧은 메모 남기기, 취향 나누기 라운지.">
+<meta property="og:image" content="assets/underlined-page.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://hangeul.pstatic.net" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="site.js"></script>
+<style>
+  /* ── 메뉴판 전용 ── */
+
+  /* 머리말 */
+  .page-head{padding:5rem 0 3.5rem;text-align:center;}
+  .page-head h1{
+    font-size:clamp(2rem,6.5vw,2.9rem);font-weight:700;
+    margin:0 0 .6rem;letter-spacing:.06em;
+  }
+  .page-head .mark{display:block;margin:.4rem auto 1.8rem;width:min(11rem,50%);height:12px;color:var(--underline);opacity:.85;}
+  .page-head p{font-size:1rem;color:var(--ink-faint);font-weight:300;margin:0;}
+
+  /* 대표 메뉴 */
+  .feature{
+    border-top:1px solid var(--rule);
+    padding:3.2rem 0;
+  }
+  .feature:first-of-type{border-top:0;padding-top:1rem;}
+  .feature .no{
+    display:block;font-size:1.9rem;line-height:1;color:var(--numeral);
+    font-weight:700;margin-bottom:1rem;
+  }
+  .feature h2{
+    margin:0 0 1.4rem;
+    font-size:clamp(1.55rem,5vw,2.1rem);
+  }
+  .feature .story{
+    border-left:2px solid var(--paper-edge);
+    padding-left:1.5rem;margin:0 0 1.8rem;
+  }
+  .feature .story .tag{
+    display:block;font-size:.74rem;letter-spacing:.3em;color:var(--underline-ink);margin-bottom:.6rem;
+  }
+  .feature .story p{color:var(--ink-soft);margin-bottom:.9rem;}
+  .feature .story p:last-child{margin-bottom:0;}
+  .feature .tab{
+    display:flex;align-items:baseline;gap:1rem;
+    border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);
+    padding:.95rem 0;
+  }
+  .feature .tab .what{flex:1;font-weight:700;}
+  .feature .tab .dots{
+    flex:1;border-bottom:1px dotted var(--paper-edge);
+    transform:translateY(-.35em);min-width:1.5rem;
+  }
+  .feature .tab .cost{
+    flex:none;color:var(--underline-ink);font-size:1.02rem;letter-spacing:.03em;
+  }
+
+  /* 가격표 */
+  .pricelist{width:100%;border-collapse:collapse;margin:0 0 1.4rem;}
+  .pricelist tr{border-bottom:1px dashed var(--rule);}
+  .pricelist tr:last-child{border-bottom:0;}
+  .pricelist td{padding:1.05rem 0;vertical-align:top;}
+  .pricelist .nm{font-weight:700;display:block;margin-bottom:.15rem;}
+  .pricelist .ds{font-size:.9rem;color:var(--ink-soft);display:block;line-height:1.75;}
+  .pricelist .pr{
+    text-align:right;white-space:nowrap;padding-left:1.2rem;
+    color:var(--underline-ink);font-size:.95rem;letter-spacing:.03em;
+  }
+  .note{font-size:.9rem;color:var(--ink-faint);margin:0;}
+
+  /* 추천 조합 */
+  .combo-wrap{background:var(--paper-2);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);}
+  .combos{display:grid;gap:1rem;}
+  @media (min-width:46rem){.combos{grid-template-columns:repeat(3,1fr);}}
+  .combo{
+    background:var(--paper);border:1px solid var(--paper-edge);
+    border-radius:2px;padding:1.6rem 1.4rem;
+    display:flex;flex-direction:column;
+  }
+  .combo .when{
+    font-size:1.02rem;font-weight:700;margin:0 0 1rem;line-height:1.6;
+  }
+  .combo .pair{
+    font-size:.92rem;color:var(--underline-ink);
+    padding-bottom:.9rem;margin-bottom:.9rem;
+    border-bottom:1px solid var(--rule);line-height:1.8;
+  }
+  .combo .why{font-size:.92rem;color:var(--ink-soft);margin:0;flex:1;}
+
+  /* 돌아가기 */
+  .back{padding:3.5rem 0 4.5rem;text-align:center;border-top:1px solid var(--rule);}
+  .back a{
+    color:var(--ink-faint);text-decoration:none;font-size:.93rem;letter-spacing:.04em;
+    border-bottom:1px solid transparent;padding-bottom:3px;transition:color .2s,border-color .2s;
+  }
+  .back a:hover{color:var(--ink);border-bottom-color:var(--underline);}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html">밑줄 책방</a>
+    <div class="right">
+      <nav id="nav">
+        <a href="index.html">첫 화면</a>
+        <a href="menu.html" aria-current="page">메뉴판</a>
+        <a href="subscribe.html">소식받기</a>
+      </nav>
+      <button id="theme" type="button" aria-label="불 끄기" title="불 끄기">🌙</button>
+      <button id="navbtn" type="button" aria-label="메뉴 열기" title="메뉴 열기"
+              aria-expanded="false" aria-controls="nav">☰</button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <div class="wrap page-head">
+    <h1>메뉴판</h1>
+    <svg class="mark" viewBox="0 0 240 14" fill="none" aria-hidden="true">
+      <path d="M3 9.2C41 4.6 92 3.4 137 4.8c33 1 66 2.9 100 5.6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+    </svg>
+    <p>마실 것보다, 여기서만 되는 것부터.</p>
+  </div>
+
+  <section class="wrap">
+    <p class="label">대표 메뉴 세 가지</p>
+
+    <article class="feature rise">
+      <span class="no">&#9312;</span>
+      <h2>책 대여</h2>
+      <div class="story">
+        <span class="tag">사연</span>
+        <p>파는 책이 아니라 계속 돌아다니는 책입니다.
+           읽고 돌려주면, 그 책은 사장님 손이 아니라 다음 사람에게 갑니다.</p>
+        <p>그래서 이 가게의 책은 시간이 지날수록 두꺼워지지 않고,
+           대신 <span class="u">지저분해집니다.</span></p>
+      </div>
+      <div class="tab">
+        <span class="what">책 대여</span>
+        <span class="dots"></span>
+        <span class="cost">무료</span>
+      </div>
+    </article>
+
+    <article class="feature rise">
+      <span class="no">&#9313;</span>
+      <h2>밑줄과 짧은 메모 남기기</h2>
+      <div class="story">
+        <span class="tag">사연</span>
+        <p>손님이 책에 <em>직접</em> 긋습니다. 지우지 않습니다.</p>
+        <p>사장님이 헌책방에서 겪었던 그 순간 &mdash;
+           <em>이 사람은 왜 여기에 밑줄을 그었을까</em> &mdash;
+           을 손님들끼리 서로에게 만들어주는 것이 이 가게의 전부입니다.</p>
+        <p>많이 그어진 책은 <span class="u">&lsquo;밑줄이 많은 책&rsquo;</span> 칸으로 옮겨집니다.</p>
+      </div>
+      <div class="tab">
+        <span class="what">밑줄과 짧은 메모</span>
+        <span class="dots"></span>
+        <span class="cost">무료 · 대여에 포함</span>
+      </div>
+    </article>
+
+    <article class="feature rise">
+      <span class="no">&#9314;</span>
+      <h2>취향 나누기 라운지</h2>
+      <div class="story">
+        <span class="tag">사연</span>
+        <p>정해진 시간에, 관심 있는 사람들이 모입니다.
+           <em>이 시간에 오면 나랑 같은 취향을 가진 사람들과 대화할 수 있다.</em></p>
+        <p>사장님도 개입해서 서로 취향을 나눌 수 있게 판을 깔아줍니다.</p>
+        <p>그 자리에서 다음 약속을 미리 잡아둘 수도 있습니다.
+           기다리는 <span class="u">설렘</span>이 있으니까요.</p>
+      </div>
+      <div class="tab">
+        <span class="what">라운지 참가</span>
+        <span class="dots"></span>
+        <span class="cost">참가비 없음 · 음료 한 잔</span>
+      </div>
+    </article>
+  </section>
+
+  <section class="wrap rise">
+    <p class="label">그 외 메뉴</p>
+    <h2>오래 앉아 있기 좋은 것들</h2>
+
+    <table class="pricelist">
+      <tr>
+        <td>
+          <span class="nm">오늘의 원두 <span style="font-weight:400;color:var(--ink-faint);font-size:.88rem;">핸드드립</span></span>
+          <span class="ds">그날은 한 종류만 내립니다. 고르는 수고를 덜어드립니다.</span>
+        </td>
+        <td class="pr">5,000원</td>
+      </tr>
+      <tr>
+        <td>
+          <span class="nm">밑줄 블렌드</span>
+          <span class="ds">오래 앉아 있어도 부담 없게 연하게 볶은 커피.</span>
+        </td>
+        <td class="pr">5,000원</td>
+      </tr>
+      <tr>
+        <td>
+          <span class="nm">오늘의 차</span>
+          <span class="ds">계절에 맞춰 한 가지. 잔이 식어도 맛이 변하지 않는 것으로.</span>
+        </td>
+        <td class="pr">5,000원</td>
+      </tr>
+      <tr>
+        <td>
+          <span class="nm">라운지 데이 티</span>
+          <span class="ds">라운지 시간에만 냅니다. 그 주 주제에 맞춰 바뀝니다.</span>
+        </td>
+        <td class="pr">5,000원</td>
+      </tr>
+      <tr>
+        <td>
+          <span class="nm">빈 종이 한 장</span>
+          <span class="ds">책에 직접 긋기 망설여질 때. 적어서 책에 끼워두면 됩니다.</span>
+        </td>
+        <td class="pr">무료</td>
+      </tr>
+    </table>
+
+    <p class="note">테이크아웃은 하지 않습니다. 잔으로만 드립니다.</p>
+  </section>
+
+  <div class="combo-wrap">
+    <section class="wrap rise">
+      <p class="label">사장님 추천 조합</p>
+      <h2>뭘 시켜야 할지 모르겠을 때</h2>
+
+      <div class="combos">
+        <div class="combo card">
+          <p class="when">&ldquo;노트북 덮고 온 날&rdquo;</p>
+          <p class="pair">밑줄 블렌드<br>+ &lsquo;밑줄이 많은 책&rsquo; 한 권</p>
+          <p class="why">아무 데나 펴서, 남이 그은 줄부터 읽으면 됩니다. 처음부터 읽지 않아도 됩니다.</p>
+        </div>
+        <div class="combo card">
+          <p class="when">&ldquo;처음 오신 날&rdquo;</p>
+          <p class="pair">오늘의 원두<br>+ 사장님 취향 강추책</p>
+          <p class="why">어느 칸이든 한 권씩 꽂혀 있습니다. 뭘 골라야 할지 모를 때를 위한 자리입니다.</p>
+        </div>
+        <div class="combo card">
+          <p class="when">&ldquo;목요일 저녁&rdquo;</p>
+          <p class="pair">라운지 데이 티<br>+ 다 못 읽은 책 한 권</p>
+          <p class="why">왜 덮었는지만 얘기하면 됩니다. 끝까지 읽고 올 필요는 없습니다.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="wrap back">
+    <a href="index.html">&larr; 첫 화면으로 돌아가기</a>
+  </div>
+
+</main>
+
+<footer>
+  <div class="wrap rise">
+    <p class="label">영업 안내</p>
+
+    <table class="hours">
+      <tr><th>평일</th><td>오후 1:00 &ndash; 밤 10:00</td></tr>
+      <tr><th>주말</th><td>오전 11:00 &ndash; 밤 10:00</td></tr>
+      <tr><th>정기휴무</th><td>매주 월요일 &mdash; 밑줄을 정리하고 새 책을 들이는 날입니다</td></tr>
+    </table>
+
+    <div class="lounge">
+      <b>취향 나누기 라운지</b> &mdash; 매주 목요일 저녁 8:00 &ndash; 10:00
+      <span>그 외 시간은 조용한 시간입니다.</span>
+    </div>
+
+    <div class="contact">
+      <div class="row"><span class="k">주소</span>서울 마포구 연희로 27, 2층</div>
+      <div class="row"><span class="k">전화</span><a href="tel:023331978">02-333-1978</a></div>
+      <div class="row"><span class="k">이메일</span><a href="mailto:hello@underlinebooks.kr">hello@underlinebooks.kr</a></div>
+      <div class="row"><span class="k">인스타그램</span><a href="https://instagram.com">@underline.books</a></div>
+      <div class="row"><span class="k">소식받기</span><a href="subscribe.html">underlinebooks.kr/letter</a></div>
+      <p class="stair">2층이라 간판이 잘 안 보입니다. 1층 세탁소 옆 계단으로 올라오시면 됩니다.</p>
+    </div>
+
+    <p class="sig">밑줄 책방</p>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+
+<html class="light" lang="ko"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>밑줄 책방 - 첫 화면</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,200..900;1,7..72,200..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-fixed": "#3a0a00",
+                        "on-tertiary-fixed": "#001f25",
+                        "on-primary": "#ffffff",
+                        "tertiary-fixed-dim": "#7ed3e7",
+                        "primary-container": "#b4472e",
+                        "on-error-container": "#93000a",
+                        "primary-fixed": "#ffdad2",
+                        "surface-variant": "#ece0d8",
+                        "secondary": "#9f4123",
+                        "on-surface-variant": "#57423d",
+                        "tertiary-container": "#007587",
+                        "surface-dim": "#e3d8d0",
+                        "surface-tint": "#a43c24",
+                        "on-background": "#201b16",
+                        "primary-fixed-dim": "#ffb4a3",
+                        "on-error": "#ffffff",
+                        "error": "#ba1a1a",
+                        "on-primary-fixed-variant": "#84250f",
+                        "on-tertiary": "#ffffff",
+                        "inverse-primary": "#ffb4a3",
+                        "on-primary-container": "#ffe6e0",
+                        "on-tertiary-container": "#c7f3ff",
+                        "on-surface": "#201b16",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-high": "#f2e6de",
+                        "inverse-on-surface": "#fbeee6",
+                        "on-primary-fixed": "#3d0600",
+                        "surface": "#fff8f5",
+                        "secondary-fixed": "#ffdbd1",
+                        "outline-variant": "#dec0b9",
+                        "secondary-container": "#fd8864",
+                        "tertiary": "#005b69",
+                        "on-secondary": "#ffffff",
+                        "secondary-fixed-dim": "#ffb59f",
+                        "surface-container": "#f8ece4",
+                        "inverse-surface": "#362f2a",
+                        "on-secondary-container": "#732105",
+                        "tertiary-fixed": "#a7eeff",
+                        "on-secondary-fixed-variant": "#802a0d",
+                        "surface-bright": "#fff8f5",
+                        "surface-container-low": "#fef1e9",
+                        "error-container": "#ffdad6",
+                        "outline": "#8b716c",
+                        "surface-container-highest": "#ece0d8",
+                        "primary": "#943019",
+                        "background": "#fff8f5",
+                        "on-tertiary-fixed-variant": "#004e5b"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "section-gap": "4rem",
+                        "stack-md": "1.5rem",
+                        "max-width": "46rem",
+                        "container-padding": "1.5rem",
+                        "stack-sm": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Literata"],
+                        "body-md": ["Literata"],
+                        "headline-md": ["Literata"],
+                        "body-lg": ["Literata"],
+                        "body-md-mobile": ["Literata"],
+                        "label-sm": ["Literata"],
+                        "display": ["Literata"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["30px", { "lineHeight": "1.4", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "1.95", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "1.4", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "1.95", "fontWeight": "400" }],
+                        "body-md-mobile": ["15px", { "lineHeight": "1.8", "fontWeight": "400" }],
+                        "label-sm": ["12px", { "lineHeight": "1.2", "letterSpacing": "0.34em", "fontWeight": "500" }],
+                        "display": ["42px", { "lineHeight": "1.3", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        /* Custom Styles for Minimalist-Tactile Aesthetic */
+        body {
+            background-color: theme('colors.background');
+            color: theme('colors.on-background');
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .wrap {
+            max-width: theme('spacing.max-width');
+            margin: 0 auto;
+            padding-left: theme('spacing.container-padding');
+            padding-right: theme('spacing.container-padding');
+        }
+
+        /* Divider */
+        .divider {
+            height: 1px;
+            background-color: theme('colors.outline');
+            opacity: 0.15;
+            width: 100%;
+            margin: theme('spacing.section-gap') 0;
+        }
+
+        /* Tactile Shifting & Interactions */
+        .card {
+            background-color: theme('colors.surface');
+            border: 1px solid rgba(139, 113, 108, 0.1); /* outline color with 10% opacity */
+            box-shadow: 0px 2px 8px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0px 8px 16px rgba(0,0,0,0.08);
+            border-color: rgba(139, 113, 108, 0.3);
+        }
+
+        /* The Underline Effect */
+        .u {
+            background-image: linear-gradient(transparent 60%, theme('colors.primary-fixed') 40%);
+            background-repeat: no-repeat;
+            background-size: 100% 100%;
+            display: inline;
+        }
+
+        /* Buttons */
+        .more {
+            display: inline-block;
+            color: theme('colors.on-surface');
+            text-decoration: none;
+            border-bottom: 1px solid theme('colors.on-surface');
+            padding-bottom: 2px;
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+        .more:hover {
+            border-bottom: 2px solid theme('colors.primary');
+            color: theme('colors.primary');
+        }
+
+        /* Image treatment */
+        .paper-img {
+            opacity: 0.98;
+            mix-blend-mode: multiply;
+            filter: sepia(10%);
+        }
+
+        /* Animation */
+        .rise {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .rise.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md antialiased min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="bg-background text-primary docked full-width top-0 border-b border-on-surface/15 flat no-shadows flex justify-between items-center w-full px-container-padding max-w-max-width mx-auto h-20 sticky z-50">
+<div class="text-headline-md font-headline-md text-primary tracking-tight">
+            밑줄 책방
+        </div>
+<nav class="hidden md:flex gap-6 items-center">
+<a class="text-primary border-b-2 border-primary pb-1 text-label-sm font-label-sm uppercase scale-95 transition-all duration-200 underline-offset-4" href="#">첫 화면</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors text-label-sm font-label-sm uppercase hover:translate-y-[-2px] duration-200" href="#">메뉴판</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors text-label-sm font-label-sm uppercase hover:translate-y-[-2px] duration-200" href="#">소식받기</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors text-label-sm font-label-sm uppercase hover:translate-y-[-2px] duration-200" href="#">서가</a>
+</nav>
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">light_mode</span>
+</button>
+</header>
+<main class="flex-grow">
+<!-- 히어로 섹션 -->
+<section class="wrap pt-20 pb-section-gap text-center rise flex flex-col items-center justify-center min-h-[60vh]">
+<div class="mb-8 w-48 h-48 md:w-64 md:h-64 relative">
+<img alt="밑줄 책방 로고" class="object-contain w-full h-full paper-img" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAfWrZq5iq7SpHROShQN3Y62kbEClPkU2p2enxt2vDiIVzpoiG9MRp1UHNuTCdPoz_LHEeYelQP0dZO-OmXOcrXerTgwdZUAUt646mgylBvbqRG8_9cBKVeeLalqeUumnGp_sGQ9hiIsns2sv4wdU-i87EraG13bCsXLzDu3CuqJs6GcNlyVao5d0VgOL_Qbclips2kAvJsdeYjGfUHYMCMqImmeV5qhyQdzrnNABZ33w96Ipc4GTRo"/>
+</div>
+<h1 class="text-display font-display text-on-surface mb-6">
+                이 사람은 왜 여기에 <br class="md:hidden"/> <span class="u">밑줄</span>을 그었을까?
+            </h1>
+<svg class="w-32 h-4 text-primary mt-4" preserveaspectratio="none" viewbox="0 0 100 10">
+<path d="M0 5 Q 50 10 100 2" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path>
+</svg>
+</section>
+<div class="wrap"><div class="divider"></div></div>
+<!-- 시작 섹션 -->
+<section class="wrap py-section-gap rise">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-stack-md md:gap-0 relative">
+<div class="p-8 text-center md:text-right md:border-r border-outline/15 md:pr-12">
+<p class="text-headline-md font-headline-md text-on-surface-variant">
+                        헌책방에서 발견한<br/>타인의 시선
+                    </p>
+</div>
+<div class="p-8 text-center md:text-left md:pl-12">
+<p class="text-headline-md font-headline-md text-on-surface">
+                        내가 그은 밑줄이<br/>누군가에게 닿는 경험
+                    </p>
+</div>
+</div>
+</section>
+<div class="wrap"><div class="divider"></div></div>
+<!-- 오는 사람 섹션 -->
+<section class="wrap py-section-gap rise">
+<h2 class="text-headline-lg font-headline-lg text-center mb-stack-md">이런 분들을 위한 공간입니다</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-stack-md">
+<div class="card p-8 rounded-lg flex flex-col justify-center text-center h-48">
+<h3 class="text-body-lg font-body-lg mb-2">종이책이 낯선 20대에게</h3>
+<p class="text-on-surface-variant text-body-md font-body-md">— 활자 사이의 고요한 발견</p>
+</div>
+<div class="card p-8 rounded-lg flex flex-col justify-center text-center h-48">
+<h3 class="text-body-lg font-body-lg mb-2">AI에 지친 직장인에게</h3>
+<p class="text-on-surface-variant text-body-md font-body-md">— 노트북을 덮고 숨을 내쉬는 자리</p>
+</div>
+</div>
+</section>
+<div class="wrap"><div class="divider"></div></div>
+<!-- 공간 섹션 -->
+<section class="wrap py-section-gap rise">
+<div class="relative w-full h-[50vh] mb-stack-md overflow-hidden rounded-sm">
+<div class="bg-cover bg-center w-full h-full paper-img absolute inset-0" data-alt="A warm, sunlit interior of a quiet vintage bookstore with wooden shelves packed with old books, a comfortable leather armchair near a large window, soft golden hour lighting creating a contemplative and analog atmosphere, highly detailed, realistic, sepia toned." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuC0CrmygoIXIzHr1BTiiDcaRjuYd6BTK8cB1lC8BI7xuFxba2pU0dk1Q7LR1s29_-0JBtgaKo0yvZ0xywQVcd1kVMTvXFUJT2-bWGFwkpriWMAB2_APCdYPP1GVQORXuLakdp1Wd9sd2eRm3WQue0XXOQs0GdndA1FJV8ArrpgCB6qQRRGwq4hXIo3iui2xu0CCiBlgm3qBjt7u6dBBvAdYPVxjH0Us9EtIuc40Lo5SGVh5YUWRRFA2')"></div>
+<div class="absolute inset-0 bg-background/20 mix-blend-overlay"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-stack-sm mb-stack-md text-center text-on-surface-variant text-body-md font-body-md">
+<p>1. 시선이 머무는 창가 자리</p>
+<p>2. 나무 냄새 가득한 서가</p>
+<p>3. 조용한 연필 소리</p>
+</div>
+<div class="card p-8 rounded-lg text-center border-l-4 border-l-primary">
+<h3 class="text-headline-md font-headline-md mb-2">밑줄이 많은 책</h3>
+<p class="text-body-md font-body-md text-on-surface-variant">가장 많이 닳고, 가장 많이 그어진 책들이 모이는 이곳의 심장입니다.</p>
+</div>
+</section>
+<div class="wrap"><div class="divider"></div></div>
+<!-- 고집 섹션 -->
+<section class="wrap py-section-gap rise text-center">
+<h2 class="text-headline-lg font-headline-lg mb-stack-md">우리의 고집</h2>
+<ul class="text-body-lg font-body-lg text-on-surface-variant flex flex-col gap-4">
+<li>— 배달을 하지 않습니다.</li>
+<li>— 큰 소리로 대화하지 않습니다.</li>
+<li>— 노트북보다는 종이와 펜을 권장합니다.</li>
+</ul>
+</section>
+<div class="wrap"><div class="divider"></div></div>
+<!-- 메뉴 맛보기 섹션 -->
+<section class="wrap py-section-gap rise">
+<h2 class="text-headline-lg font-headline-lg text-center mb-stack-md">메뉴 맛보기</h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-stack-md mb-stack-md">
+<div class="text-center flex flex-col items-center">
+<div class="w-full h-48 bg-surface-container mb-4 rounded-sm relative overflow-hidden">
+<div class="bg-cover bg-center w-full h-full paper-img absolute inset-0" data-alt="A close-up shot of a ceramic cup filled with dark, rich pour-over coffee resting on a worn wooden table next to an open book with visible handwritten underlines, soft natural window light, warm and inviting atmosphere, rustic minimalist style." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuABJitVFIXY_8sqRtVjG2tXMVeaWmjpuSu_SK88iUdpfsB79t6Xoqji66KTZsME9g9hr92OUjCYRJTfu_yVEDhxLdbr7SJSKDn7MbpcHOV1jWrTBRa91Elw7J1SCUE1vOu5UvQO44Z_YpJcoOxbh8tlche790oEUpZv40CHpJX7oRP-2QBCcVRjOyS-yGuHvkMjwy2JoG_jO1RNdMZFQbYLMT-kpQOoDTNMkK6L9gOl9v-CAx4GSKva')"></div>
+</div>
+<h3 class="text-body-lg font-body-lg mb-1">밑줄 커피</h3>
+<p class="text-label-sm font-label-sm text-on-surface-variant uppercase">핸드드립</p>
+</div>
+<div class="text-center flex flex-col items-center">
+<div class="w-full h-48 bg-surface-container mb-4 rounded-sm relative overflow-hidden">
+<div class="bg-cover bg-center w-full h-full paper-img absolute inset-0" data-alt="A delicate glass teapot and cup filled with light amber seasonal tea, placed on a textured linen cloth over a wooden desk, surrounded by scattered dry leaves and old letters, gentle warm lighting, tranquil mood." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBtOmTcnkydWd1Spzr0Hh9MB8IPKqhoLq-ItCPGEMJQThq6t3u0FiS0nyOXOmx5l1EwW3M2HBnJGuls98utFaOrs6l_JOPF5gq0iJoomfrBHW-FDNMr8v3Z4pTIK4ohMLWSC-z3adojZlNzWT_7lcu8zm4PGteO3elJtPvDj8kySnBNforAl11eYNCoDtL2QUYQRtYw-5T-EdKmnv_-XC-95VNH9TVx3nZcgyZ90puqrPTDqlJiCIpU')"></div>
+</div>
+<h3 class="text-body-lg font-body-lg mb-1">계절의 차</h3>
+<p class="text-label-sm font-label-sm text-on-surface-variant uppercase">따뜻한 위로</p>
+</div>
+<div class="text-center flex flex-col items-center">
+<div class="w-full h-48 bg-surface-container mb-4 rounded-sm relative overflow-hidden">
+<div class="bg-cover bg-center w-full h-full paper-img absolute inset-0" data-alt="A simple, unadorned slice of pound cake on a matte ceramic plate, placed next to a vintage fountain pen and a blank notebook, soft diffused light creating a cozy, minimalist cafe aesthetic." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuA_2Yh0IQrrkdBpr7pk9SmUSab1qf2Q-4VCEwmCbU5hjZN7K20D39rMxsS7mXxVGimY9eV3Fp50XmMsl7hlpVQDs6n3hsBX30gHVBHs_PyZlaCj0M9P9fvYOQoVhE-I_jndkuS9L_Bn6YfLeYK2N7LrXCdJA_afef5gKvafXWkS8mFcST9RgtbNjpQDnRAr4QK8bzMOWVQ_NpdzUGuZqexQUfvuja9LC6YzVrAD3E7U85PVX914QQnb')"></div>
+</div>
+<h3 class="text-body-lg font-body-lg mb-1">필사 케이크</h3>
+<p class="text-label-sm font-label-sm text-on-surface-variant uppercase">달콤한 휴식</p>
+</div>
+</div>
+<div class="text-center mt-8">
+<a class="more text-body-md font-body-md" href="#">전체 메뉴 보기</a>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-low full-width mt-section-gap border-t border-on-surface/15 flat no-shadows w-full py-stack-md px-container-padding max-w-max-width mx-auto flex flex-col md:flex-row justify-between items-start gap-stack-sm text-on-surface">
+<div class="text-label-sm font-label-sm tracking-widest uppercase mb-4 md:mb-0">
+            © 밑줄 책방. All rights reserved.
+        </div>
+<div class="flex flex-col gap-2 text-label-sm font-label-sm text-on-surface-variant">
+<span>영업시간: 11:00 - 21:00</span>
+<span>라운지 안내: 목요일 저녁 8시</span>
+<span>연락처: 02-123-4567</span>
+<span>주소: 서울시 종로구 어느 골목길 1층</span>
+</div>
+</footer>
+<!-- Bottom Navigation for Mobile -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full bg-surface border-t border-outline/15 flex justify-around py-3 z-50">
+<a class="flex flex-col items-center text-primary" href="#">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="text-[10px] font-label-sm uppercase">첫 화면</span>
+</a>
+<a class="flex flex-col items-center text-on-surface-variant hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 0;">menu_book</span>
+<span class="text-[10px] font-label-sm uppercase">메뉴판</span>
+</a>
+<a class="flex flex-col items-center text-on-surface-variant hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 0;">notifications</span>
+<span class="text-[10px] font-label-sm uppercase">소식받기</span>
+</a>
+<a class="flex flex-col items-center text-on-surface-variant hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 0;">library_books</span>
+<span class="text-[10px] font-label-sm uppercase">서가</span>
+</a>
+</nav>
+<script>
+        // Intersection Observer for scroll animations
+        document.addEventListener("DOMContentLoaded", () => {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("visible");
+                        // Optional: unobserve after animating to keep it visible
+                        // observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.1,
+                rootMargin: "0px 0px -50px 0px"
+            });
+
+            document.querySelectorAll(".rise").forEach((el) => {
+                observer.observe(el);
+            });
+        });
+    </script>
+</body></html>

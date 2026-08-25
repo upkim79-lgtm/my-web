@@ -1,0 +1,323 @@
+/* ═══════════════════════════════════════════
+   밑줄 책방 — 공통 스타일
+   index.html · menu.html 이 함께 씁니다
+   ═══════════════════════════════════════════ */
+
+/* ── 마루부리 ── */
+@font-face{
+  font-family:'MaruBuri';
+  src:url(https://hangeul.pstatic.net/hangeul_static/webfont/MaruBuri/MaruBuri-ExtraLight.woff2) format('woff2');
+  font-weight:200; font-style:normal; font-display:swap;
+}
+@font-face{
+  font-family:'MaruBuri';
+  src:url(https://hangeul.pstatic.net/hangeul_static/webfont/MaruBuri/MaruBuri-Light.woff2) format('woff2');
+  font-weight:300; font-style:normal; font-display:swap;
+}
+@font-face{
+  font-family:'MaruBuri';
+  src:url(https://hangeul.pstatic.net/hangeul_static/webfont/MaruBuri/MaruBuri-Regular.woff2) format('woff2');
+  font-weight:400; font-style:normal; font-display:swap;
+}
+@font-face{
+  font-family:'MaruBuri';
+  src:url(https://hangeul.pstatic.net/hangeul_static/webfont/MaruBuri/MaruBuri-SemiBold.woff2) format('woff2');
+  font-weight:600; font-style:normal; font-display:swap;
+}
+@font-face{
+  font-family:'MaruBuri';
+  src:url(https://hangeul.pstatic.net/hangeul_static/webfont/MaruBuri/MaruBuri-Bold.woff2) format('woff2');
+  font-weight:700; font-style:normal; font-display:swap;
+}
+
+/* ── 색 ──
+   종이(paper) · 잉크(ink) · 밑줄(underline) 세 갈래뿐입니다.
+   --underline 은 칠하는 색(형광펜·테두리), --underline-ink 는 읽는 색(가격·강조 글자).
+   글자에 쓰는 색은 모두 WCAG AA(4.5:1) 이상으로 맞춰져 있습니다.        */
+:root{
+  --paper:      #f4efe4;
+  --paper-2:    #ebe3d4;
+  --paper-edge: #ddd2bd;
+  --ink:        #262019;  /* 8.3:1  본문        */
+  --ink-soft:   #4d443a;  /* 8.3:1  보조 설명   */
+  --ink-faint:  #675d4e;  /* 5.6:1  라벨·캡션   */
+  --underline:  #b4472e;  /* 칠하는 색          */
+  --underline-ink: #943019; /* 6.8:1 읽는 색    */
+  --coffee:     #7a5c3e;
+  --rule:       rgba(38,32,25,.14);
+  --numeral:    #ddd2bd;
+  --grain-a:    rgba(120,100,72,.055);
+  --grain-b:    rgba(120,100,72,.045);
+  --rest:       0 2px 8px rgba(38,32,25,.05);
+  --lift:       0 10px 24px -10px rgba(38,32,25,.24),
+                0 2px 6px -2px rgba(38,32,25,.14);
+  --photo:      sepia(12%) saturate(94%);
+  --serif: "MaruBuri", "Nanum Myeongjo", "Apple SD Gothic Neo", serif;
+  --wrap: 46rem;
+}
+
+/* 다크 — 시스템 설정 (직접 밝게 고른 경우는 제외) */
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:      #191512;
+    --paper-2:    #211c17;
+    --paper-edge: #322a22;
+    --ink:        #ece3d4;
+    --ink-soft:   #c3b7a5;
+    --ink-faint:  #a29584;
+    --underline:  #e0714f;
+    --underline-ink: #e0714f;
+    --coffee:     #c39a70;
+    --rule:       rgba(236,227,212,.16);
+    --numeral:    rgba(141,129,114,.5);
+    --grain-a:    rgba(255,238,210,.032);
+    --grain-b:    rgba(255,238,210,.026);
+    --rest:       0 2px 8px rgba(0,0,0,.25);
+    --lift:       0 12px 28px -12px rgba(0,0,0,.6),
+                  0 2px 6px -2px rgba(0,0,0,.45);
+    --photo:      sepia(18%) saturate(88%) brightness(.86);
+  }
+}
+/* 다크 — 버튼으로 직접 고른 경우 */
+:root[data-theme="dark"]{
+  --paper:      #191512;
+  --paper-2:    #211c17;
+  --paper-edge: #322a22;
+  --ink:        #ece3d4;
+  --ink-soft:   #c3b7a5;
+  --ink-faint:  #a29584;
+  --underline:  #e0714f;
+  --underline-ink: #e0714f;
+  --coffee:     #c39a70;
+  --rule:       rgba(236,227,212,.16);
+  --numeral:    rgba(141,129,114,.5);
+  --grain-a:    rgba(255,238,210,.032);
+  --grain-b:    rgba(255,238,210,.026);
+  --rest:       0 2px 8px rgba(0,0,0,.25);
+  --lift:       0 12px 28px -12px rgba(0,0,0,.6),
+                0 2px 6px -2px rgba(0,0,0,.45);
+  --photo:      sepia(18%) saturate(88%) brightness(.86);
+}
+
+/* ── 바탕 ── */
+*{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--serif);
+  font-size:17px;
+  line-height:1.95;
+  letter-spacing:-.01em;
+  word-break:keep-all;
+  background-image:
+    radial-gradient(var(--grain-a) 1px, transparent 1px),
+    radial-gradient(var(--grain-b) 1px, transparent 1px);
+  background-size:14px 14px, 23px 23px;
+  background-position:0 0, 7px 11px;
+  transition:background-color .35s ease, color .35s ease;
+}
+p{margin:0 0 1.15em;}
+em{font-style:normal;color:var(--ink-soft);opacity:.92;}
+
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 1.6rem;}
+
+/* ── 밑줄 ── */
+.u{
+  background-image:linear-gradient(to top, color-mix(in srgb, var(--underline) 42%, transparent) 0 .18em, transparent .18em);
+  padding-bottom:.02em;
+}
+.u--ink{
+  background-image:linear-gradient(to top, var(--rule) 0 .16em, transparent .16em);
+}
+
+/* ── 상단 ── */
+header.top{
+  border-bottom:1px solid var(--rule);
+  background:color-mix(in srgb, var(--paper) 84%, transparent);
+  backdrop-filter:blur(6px);
+  position:sticky;top:0;z-index:10;
+}
+header.top .wrap{
+  position:relative;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:1rem;padding-top:.9rem;padding-bottom:.9rem;
+}
+.brand{font-size:1.02rem;font-weight:700;letter-spacing:.02em;text-decoration:none;color:var(--ink);}
+nav{display:flex;gap:1.25rem;}
+nav a{
+  font-size:.86rem;color:var(--ink-faint);text-decoration:none;
+  padding-bottom:2px;border-bottom:1px solid transparent;transition:color .2s,border-color .2s;
+}
+nav a:hover{color:var(--ink);border-bottom-color:var(--underline);}
+nav a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--underline);}
+
+.right{display:flex;align-items:center;gap:1.1rem;}
+
+/* 동그란 버튼 두 개 — 🌙 과 ☰ */
+#theme,#navbtn{
+  flex:none;width:2.2rem;height:2.2rem;padding:0;
+  display:grid;place-items:center;
+  font-size:.98rem;line-height:1;cursor:pointer;
+  background:transparent;color:var(--ink);font-family:inherit;
+  border:1px solid var(--paper-edge);border-radius:50%;
+  transition:transform .3s cubic-bezier(.2,.7,.3,1),border-color .3s ease,background-color .3s ease;
+}
+#theme:hover,#navbtn:hover{border-color:var(--coffee);background:var(--paper-2);}
+#theme:hover{transform:rotate(-14deg);}
+#theme:focus-visible,#navbtn:focus-visible{outline:2px solid var(--underline);outline-offset:2px;}
+#navbtn{display:none;font-size:1.05rem;}
+
+/* ── 좁은 화면 : 메뉴를 ☰ 안으로 ── */
+@media (max-width:34rem){
+  #navbtn{display:grid;}
+  #navbtn[aria-expanded="true"]{border-color:var(--coffee);background:var(--paper-2);}
+
+  .right{gap:.6rem;}
+  .brand{font-size:.95rem;}
+
+  nav{
+    position:absolute;top:calc(100% + .5rem);right:1.6rem;left:auto;
+    min-width:9.5rem;
+    flex-direction:column;gap:0;
+    background:var(--paper);
+    border:1px solid var(--paper-edge);border-radius:2px;
+    padding:.35rem 0;
+    box-shadow:var(--lift);
+    opacity:0;visibility:hidden;transform:translateY(-6px);
+    transition:opacity .25s ease,transform .25s ease,visibility .25s;
+  }
+  nav.open{opacity:1;visibility:visible;transform:none;}
+
+  nav a{
+    padding:.7rem 1.2rem;font-size:.95rem;color:var(--ink-soft);
+    border-bottom:0;border-left:2px solid transparent;
+  }
+  nav a:hover{border-bottom:0;border-left-color:var(--underline);color:var(--ink);background:var(--paper-2);}
+  nav a[aria-current="page"]{
+    border-bottom:0;border-left-color:var(--underline);color:var(--ink);
+  }
+}
+@media (max-width:34rem) and (prefers-reduced-motion:reduce){
+  nav{transition:none;}
+}
+
+/* ── 섹션 ── */
+section{padding:4.5rem 0;border-top:1px solid var(--rule);}
+section:first-of-type{border-top:0;}
+/* 작고 자간 넓은 라벨은 획이 가늘어 잘 안 읽힙니다.
+   굵기 600으로 보완합니다. */
+.label{
+  font-size:.72rem;letter-spacing:.34em;color:var(--ink-faint);
+  font-weight:600;margin:0 0 1.6rem;
+}
+h2{
+  font-size:clamp(1.5rem,4.4vw,1.95rem);font-weight:700;
+  margin:0 0 1.8rem;line-height:1.55;letter-spacing:.01em;
+}
+h3{font-size:1.06rem;font-weight:700;margin:0 0 .55rem;letter-spacing:.01em;}
+
+/* ── 링크 ──
+   칠하지 않습니다. 밑줄 한 줄이 눌리면 두 줄로 굵어질 뿐입니다. */
+.more{margin-top:2.2rem;text-align:center;}
+.more a{
+  display:inline-block;
+  color:var(--ink);text-decoration:none;font-size:.95rem;letter-spacing:.04em;
+  border-bottom:1px solid var(--ink);padding-bottom:3px;
+  transition:color .2s ease,border-color .2s ease,border-width .2s ease;
+}
+.more a:hover{
+  color:var(--underline-ink);
+  border-bottom:2px solid var(--underline);padding-bottom:2px;
+}
+
+/* ── 카드 ──
+   띄우지 않고 얹어둡니다. 올려야 집어 올려집니다. */
+.card{
+  box-shadow:var(--rest);
+  transition:transform .35s cubic-bezier(.2,.7,.3,1),
+             box-shadow .35s ease,
+             border-color .35s ease;
+  will-change:transform;
+}
+@media (hover:hover){
+  .card:hover{
+    transform:translateY(-5px);
+    border-color:var(--coffee);
+    box-shadow:var(--lift);
+  }
+}
+
+/* ── 사진 ──
+   종이 위에 얹힌 것처럼 보이도록 살짝 바랜 톤으로 깔아둡니다. */
+figure{margin:0;}
+.photo{
+  display:block;width:100%;height:auto;
+  border:1px solid var(--paper-edge);border-radius:2px;
+  filter:var(--photo);
+  background:var(--paper-2);
+}
+.photo--wide{aspect-ratio:16/9;object-fit:cover;}
+.photo--square{aspect-ratio:1/1;object-fit:cover;}
+figcaption{
+  margin-top:.75rem;font-size:.86rem;color:var(--ink-faint);line-height:1.8;
+}
+
+/* 로고 — 밝을 때는 종이에 스며들게, 어두울 때는 붙여둔 쪽지처럼 */
+.logo{
+  display:block;width:min(11rem,42vw);height:auto;margin:0 auto;
+  mix-blend-mode:multiply;
+}
+:root[data-theme="dark"] .logo{
+  mix-blend-mode:normal;border:1px solid var(--paper-edge);
+  filter:brightness(.9) sepia(10%);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]) .logo{
+    mix-blend-mode:normal;border:1px solid var(--paper-edge);
+    filter:brightness(.9) sepia(10%);
+  }
+}
+
+/* ── 등장 ── */
+.rise{opacity:0;transform:translateY(14px);transition:opacity .8s ease,transform .8s ease;}
+.rise.in{opacity:1;transform:none;}
+
+@media (prefers-reduced-motion:reduce){
+  .rise{opacity:1;transform:none;transition:none;}
+  .card{transition:box-shadow .2s ease,border-color .2s ease;}
+  .card:hover{transform:none;}
+  #theme,#theme:hover{transition:none;transform:none;}
+}
+
+/* ── 좁은 화면 : 본문을 한 단계 줄이고 행간을 조입니다 ── */
+@media (max-width:48rem){
+  body{font-size:16px;line-height:1.85;}
+  section{padding:3.6rem 0;}
+  .wrap{padding:0 1.5rem;}
+  .label{margin-bottom:1.3rem;}
+}
+
+/* ── 영업 안내 ── */
+footer{border-top:1px solid var(--rule);background:var(--paper-2);padding:4rem 0 3rem;}
+.hours{width:100%;border-collapse:collapse;margin-bottom:2rem;}
+.hours th,.hours td{
+  text-align:left;padding:.8rem 0;border-bottom:1px dashed var(--rule);
+  font-size:.97rem;font-weight:400;
+}
+.hours th{color:var(--ink-faint);font-size:.9rem;width:8rem;}
+.hours tr:last-child th,.hours tr:last-child td{border-bottom:0;}
+.lounge{
+  background:var(--paper);border:1px solid var(--paper-edge);
+  padding:1.2rem 1.3rem;border-radius:2px;margin-bottom:2.4rem;
+}
+.lounge b{color:var(--underline-ink);}
+.lounge span{display:block;font-size:.9rem;color:var(--ink-faint);margin-top:.3rem;}
+.contact{font-size:.93rem;color:var(--ink-soft);}
+.contact a{color:var(--ink-soft);text-decoration:none;border-bottom:1px solid var(--rule);}
+.contact a:hover{color:var(--underline-ink);border-bottom-color:var(--underline);}
+.contact .row{padding:.35rem 0;}
+.contact .k{display:inline-block;width:6rem;color:var(--ink-faint);font-size:.86rem;}
+.stair{margin-top:1.6rem;font-size:.88rem;color:var(--ink-faint);}
+.sig{margin-top:3rem;font-size:.78rem;color:var(--ink-faint);letter-spacing:.16em;}

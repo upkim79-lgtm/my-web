@@ -1,0 +1,27 @@
+# Search Results
+
+**Date:** August 24, 2026
+
+## Queries
+
+- MaruBuri font CDN link
+- WCAG contrast ratio for #857a6b on #f4efe4
+- WCAG contrast ratio for #e0714f on #191512
+
+## User Summary
+
+## The Nuance of Readability and Atmosphere
+
+When implementing the **MaruBuri** typeface, it is essential to recognize that its origins in woodblock printing provide more than just aesthetic value; it bridges the gap between *traditional tactile elegance* and modern screen-rendering requirements. While many serifs struggle with pixelation on lower-resolution displays, MaruBuri is engineered specifically for digital clarity. However, the accessibility data reveals a surprising tension between brand personality and user inclusivity. For instance, the combination of **#857A6B on #F4EFE4** (a 4.87:1 ratio) creates a sophisticated, low-fatigue environment that is perfect for long-form reading, yet it **falls short of the AAA accessibility gold standard**. This suggests that 'elegant' design often flirts with the boundaries of exclusion, requiring designers to choose between a specific 'muted' mood and universal legibility.
+
+## Strategic Visual Hierarchy
+
+In contrast, the pairing of **#E0714F (Orange/Coral) against #191512 (Dark Chocolate)** offers a more aggressive 6.22:1 contrast ratio, proving that high-impact, 'vibrant' palettes can often be more accessible than subtle ones. A non-obvious insight here is that **dark mode configurations** using these specific values provide a 'safe' level of accessibility (AA) while still maintaining a premium, high-energy feel. 
+
+> The critical takeaway is that neither color pairing achieves full AAA compliance for small text, indicating that high-design aesthetics—whether 'muted-organic' or 'bold-modern'—often require intentional adjustments to font weight or scale to remain truly inclusive. 
+
+To optimize this, designers should consider using the **600 or 700 weights of MaruBuri** when using the muted palette to compensate for the lower contrast ratio, effectively using *stroke thickness* to bypass the limitations of the color spectrum.
+
+## Detailed Findings
+
+The search results provide specific technical and design data for web implementation. 1) Font Integration: The 'MaruBuri' (마루 부리) font, developed by Naver, is available via Google Fonts CDN. It is a screen-optimized serif supporting five weights (200, 300, 400, 600, 700). CSS integration requires font-family: 'Maru Buri', serif. 2) Accessibility Analysis - Pair A (#857A6B on #F4EFE4): This muted brown-on-beige scheme yields a contrast ratio of 4.87:1. It passes WCAG 2.1 AA for all text but fails AAA for normal text. It is suitable for elegant, low-strain designs but lacks high-visibility performance. 3) Accessibility Analysis - Pair B (#E0714F on #191512): This burnt orange-on-dark chocolate scheme yields a 6.22:1 ratio. It passes WCAG AA for all sizes and AAA for large text, but fails AAA for small text. This combination offers high visual impact and superior readability compared to Pair A.

@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>소식받기 — 밑줄 책방</title>
+<meta name="description" content="새로 들어온 책, 이번 주 라운지 주제, 그리고 아무 일 없는 날의 소식. 일주일에 한 번, 많아야 두 번 보냅니다.">
+<link rel="icon" href="assets/logo.png">
+<link rel="apple-touch-icon" href="assets/logo.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="밑줄 책방">
+<meta property="og:title" content="소식받기 — 밑줄 책방">
+<meta property="og:description" content="일주일에 한 번, 많아야 두 번. 권하지 않고 그냥 있다고만 알려드립니다.">
+<meta property="og:image" content="assets/underlined-page.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://hangeul.pstatic.net" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="site.js"></script>
+<style>
+  /* ── 소식받기 전용 ── */
+
+  /* 머리말 */
+  .page-head{padding:5rem 0 3.5rem;text-align:center;}
+  .page-head h1{
+    font-size:clamp(2rem,6.5vw,2.9rem);font-weight:700;
+    margin:0 0 .6rem;letter-spacing:.06em;
+  }
+  .page-head .mark{display:block;margin:.4rem auto 1.8rem;width:min(11rem,50%);height:12px;color:var(--underline);opacity:.85;}
+  .page-head p{font-size:1rem;color:var(--ink-faint);font-weight:300;margin:0;}
+
+  /* 어떤 소식 */
+  .kinds{display:grid;gap:1rem;}
+  @media (min-width:46rem){.kinds{grid-template-columns:repeat(3,1fr);}}
+  .kind{
+    background:var(--paper-2);border:1px solid var(--paper-edge);
+    border-radius:2px;padding:1.6rem 1.4rem;display:flex;flex-direction:column;
+  }
+  .kind .tag{font-size:.72rem;letter-spacing:.3em;color:var(--underline-ink);margin:0 0 .8rem;}
+  .kind h3{margin-bottom:.6rem;line-height:1.6;}
+  .kind p.d{font-size:.92rem;color:var(--ink-soft);margin:0;flex:1;}
+
+  /* 편지 미리보기 */
+  .letters{margin-top:2.6rem;}
+  .letter{
+    background:var(--paper-2);border:1px solid var(--paper-edge);
+    border-left:2px solid var(--underline);
+    border-radius:2px;padding:1.4rem 1.5rem;margin-bottom:1rem;
+  }
+  .letter:last-child{margin-bottom:0;}
+  .letter .from{
+    font-size:.72rem;letter-spacing:.28em;color:var(--ink-faint);margin:0 0 .8rem;
+  }
+  .letter p.body{
+    margin:0;font-size:.98rem;color:var(--ink);line-height:2.05;font-weight:300;
+  }
+
+  /* 말투 */
+  .tone{
+    border-top:2px solid var(--coffee);padding-top:1rem;margin-top:2.6rem;
+  }
+  .tone b{display:block;font-size:.76rem;letter-spacing:.28em;color:var(--coffee);margin-bottom:.5rem;}
+  .tone p{margin:0;font-size:.97rem;color:var(--ink-soft);}
+
+  /* 신청 */
+  .signup-wrap{background:var(--paper-2);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);}
+
+  form{margin-top:.5rem;}
+  .field{margin-bottom:1.5rem;}
+  .field label{
+    display:block;font-size:.88rem;color:var(--ink-soft);margin-bottom:.5rem;letter-spacing:.02em;
+  }
+  .field label .opt{color:var(--ink-faint);font-size:.82rem;}
+  /* 공책의 줄처럼 — 아래 선 하나만 */
+  .field input{
+    width:100%;padding:.7rem .25rem;
+    font-family:inherit;font-size:1.05rem;color:var(--ink);
+    background:transparent;
+    border:0;border-bottom:1px solid var(--paper-edge);border-radius:0;
+    transition:border-color .25s ease;
+  }
+  .field input::placeholder{color:var(--ink-faint);opacity:.6;}
+  .field input:focus{
+    outline:none;
+    border-bottom:2px solid var(--underline);
+    padding-bottom:calc(.7rem - 1px);
+  }
+  .field .err{
+    display:none;margin:.45rem 0 0;font-size:.86rem;color:var(--underline-ink);
+  }
+  .field.bad input{border-bottom:2px solid var(--underline-ink);padding-bottom:calc(.7rem - 1px);}
+  .field.bad .err{display:block;}
+
+  /* 동의 */
+  .consent{
+    display:flex;gap:.85rem;align-items:flex-start;
+    background:var(--paper);border:1px solid var(--paper-edge);border-radius:2px;
+    padding:1.1rem 1.2rem;margin-bottom:1.4rem;
+    transition:border-color .25s ease;
+  }
+  .consent.bad{border-color:var(--underline);}
+  .consent input{
+    flex:none;appearance:none;-webkit-appearance:none;
+    width:1.15rem;height:1.15rem;margin:.42rem 0 0;
+    background:transparent;border:1px solid var(--ink-faint);border-radius:2px;
+    cursor:pointer;position:relative;
+    transition:border-color .2s ease,background-color .2s ease;
+  }
+  .consent input:hover{border-color:var(--coffee);}
+  .consent input:checked{background:var(--underline);border-color:var(--underline);}
+  .consent input:checked::after{
+    content:'';position:absolute;left:.34rem;top:.12rem;
+    width:.28rem;height:.6rem;
+    border:solid var(--paper);border-width:0 2px 2px 0;
+    transform:rotate(42deg);
+  }
+  .consent input:focus-visible{outline:2px solid var(--underline);outline-offset:2px;}
+  .consent label{margin:0;cursor:pointer;font-size:.93rem;color:var(--ink-soft);line-height:1.85;}
+  .consent label b{color:var(--ink);font-weight:700;}
+  .consent .detail{
+    display:block;margin-top:.5rem;font-size:.86rem;color:var(--ink-faint);line-height:1.8;
+  }
+
+  .submit{
+    width:100%;padding:.95rem 1rem;
+    font-family:inherit;font-size:1rem;font-weight:700;letter-spacing:.04em;
+    color:var(--paper);background:var(--ink);
+    border:1px solid var(--ink);border-radius:2px;cursor:pointer;
+    transition:background-color .25s ease,transform .25s cubic-bezier(.2,.7,.3,1),box-shadow .25s ease;
+  }
+  .submit:hover:not(:disabled){background:var(--coffee);border-color:var(--coffee);transform:translateY(-2px);box-shadow:var(--lift);}
+  .submit:active:not(:disabled){transform:none;}
+  .submit:focus-visible{outline:2px solid var(--underline);outline-offset:2px;}
+  .submit:disabled{
+    color:var(--ink-faint);background:transparent;
+    border-color:var(--paper-edge);border-style:dashed;
+    cursor:not-allowed;transform:none;box-shadow:none;
+  }
+
+  .promise{margin:1.3rem 0 0;font-size:.88rem;color:var(--ink-faint);line-height:1.9;}
+
+  /* 감사 인사 */
+  #thanks{
+    display:none;
+    background:var(--paper);border:1px solid var(--paper-edge);
+    border-left:2px solid var(--underline);
+    border-radius:2px;padding:2rem 1.8rem;
+  }
+  #thanks.on{display:block;animation:appear .7s ease both;}
+  @keyframes appear{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:none;}}
+  #thanks .seal{font-size:.72rem;letter-spacing:.3em;color:var(--underline-ink);margin:0 0 1rem;}
+  #thanks p{font-size:1.02rem;line-height:2.1;color:var(--ink);font-weight:300;}
+  #thanks p:last-child{margin-bottom:0;}
+  #thanks .who{font-weight:700;}
+  #thanks .again{
+    margin-top:1.6rem;padding-top:1.2rem;border-top:1px solid var(--rule);
+    font-size:.88rem;color:var(--ink-faint);
+  }
+  #thanks .again button{
+    font-family:inherit;font-size:.88rem;color:var(--ink-faint);
+    background:none;border:0;border-bottom:1px solid var(--rule);
+    padding:0 0 2px;cursor:pointer;
+  }
+  #thanks .again button:hover{color:var(--underline-ink);border-bottom-color:var(--underline);}
+
+  @media (prefers-reduced-motion:reduce){
+    #thanks.on{animation:none;}
+    .submit:hover{transform:none;}
+  }
+
+  /* 다른 페이지로 */
+  .elsewhere{padding:3.5rem 0 4.5rem;text-align:center;border-top:1px solid var(--rule);}
+  .elsewhere a{
+    color:var(--ink-faint);text-decoration:none;font-size:.93rem;letter-spacing:.04em;
+    border-bottom:1px solid transparent;padding-bottom:3px;transition:color .2s,border-color .2s;
+    margin:0 .9rem;display:inline-block;
+  }
+  .elsewhere a:hover{color:var(--ink);border-bottom-color:var(--underline);}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html">밑줄 책방</a>
+    <div class="right">
+      <nav id="nav">
+        <a href="index.html">첫 화면</a>
+        <a href="menu.html">메뉴판</a>
+        <a href="subscribe.html" aria-current="page">소식받기</a>
+      </nav>
+      <button id="theme" type="button" aria-label="불 끄기" title="불 끄기">🌙</button>
+      <button id="navbtn" type="button" aria-label="메뉴 열기" title="메뉴 열기"
+              aria-expanded="false" aria-controls="nav">☰</button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <div class="wrap page-head">
+    <h1>소식받기</h1>
+    <svg class="mark" viewBox="0 0 240 14" fill="none" aria-hidden="true">
+      <path d="M3 9.2C41 4.6 92 3.4 137 4.8c33 1 66 2.9 100 5.6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+    </svg>
+    <p>권하지 않습니다. 그냥 있다고만 알려드립니다.</p>
+  </div>
+
+  <section class="wrap rise">
+    <p class="label">보내는 소식</p>
+    <h2>세 가지만 보냅니다.</h2>
+
+    <div class="kinds">
+      <div class="kind card">
+        <p class="tag">하나</p>
+        <h3>오늘 이런 책이 들어왔습니다</h3>
+        <p class="d">새로 들어온 책, 그리고 가끔 새로 내리기 시작한 커피와 차.
+           어디가 좋은지는 안 적습니다. 어디에 꽂아뒀는지만 적습니다.</p>
+      </div>
+      <div class="kind card">
+        <p class="tag">둘</p>
+        <h3>이번 주 라운지 주제는 이겁니다</h3>
+        <p class="d">목요일 저녁에 모여 무슨 이야기를 하는지 미리 알려드립니다.
+           준비해 올 것이 있으면 그것도 한 줄로.</p>
+      </div>
+      <div class="kind card">
+        <p class="tag">셋</p>
+        <h3>오늘은 별일 없습니다</h3>
+        <p class="d">아무 일 없는 날에는, 아무 일 없다고 보냅니다.
+           그런 날이 있다는 것도 소식이라고 생각합니다.</p>
+      </div>
+    </div>
+
+    <div class="letters">
+      <div class="letter">
+        <p class="from">지난 편지 &mdash; 입고</p>
+        <p class="body">오늘 한 권 들어왔습니다.<br>
+           앞부분에 밑줄이 유독 많은데, 뒤로 갈수록 없어요.<br>
+           이 사람이 어디서 멈췄는지 궁금하시면 3번 책장에 꽂아뒀습니다.</p>
+      </div>
+      <div class="letter">
+        <p class="from">지난 편지 &mdash; 라운지</p>
+        <p class="body">이번 주 라운지 주제는 &ldquo;끝까지 못 읽은 책&rdquo;입니다.<br>
+           목요일 저녁 8시, 다 못 읽은 책 한 권 들고 오세요.<br>
+           왜 덮었는지만 얘기하면 됩니다.</p>
+      </div>
+      <div class="letter">
+        <p class="from">지난 편지 &mdash; 조용한 날</p>
+        <p class="body">오늘은 별일 없습니다.<br>
+           커피는 늘 내려두고 있고, 자리는 비어 있어요.</p>
+      </div>
+    </div>
+
+    <div class="tone">
+      <b>말투</b>
+      <p>호객하지 않습니다. 느낌표를 거의 쓰지 않습니다.
+         혼잣말하듯 툭 놓아두면, 관심 있는 분만 집어가시면 됩니다.</p>
+    </div>
+  </section>
+
+  <div class="signup-wrap">
+    <section class="wrap rise">
+      <p class="label">신청</p>
+      <h2>편지를 받으시려면</h2>
+
+      <form id="signup" novalidate>
+        <div class="field" id="f-name">
+          <label for="name">어떻게 부를까요 <span class="opt">— 안 적으셔도 됩니다</span></label>
+          <input type="text" id="name" name="name" autocomplete="name" placeholder="김밑줄">
+        </div>
+
+        <div class="field" id="f-mail">
+          <label for="email">편지 받으실 곳</label>
+          <input type="email" id="email" name="email" autocomplete="email" placeholder="reader@example.com"
+                 aria-describedby="mail-err">
+          <p class="err" id="mail-err">받으실 주소를 다시 한 번 봐주시겠어요.</p>
+        </div>
+
+        <div class="consent" id="f-agree">
+          <input type="checkbox" id="agree" name="agree">
+          <label for="agree">
+            <b>편지를 보내는 데에만 쓰겠습니다.</b>
+            <span class="detail">
+              받은 이메일 주소와 이름은 소식을 보내는 것 말고는 쓰지 않습니다.
+              다른 곳에 넘기지 않고, 그만 받겠다고 하시면 바로 지웁니다.
+            </span>
+          </label>
+        </div>
+
+        <button class="submit" type="submit" id="go" disabled>편지 받기</button>
+        <p class="promise" id="locked">동의하셔야 버튼이 열립니다.</p>
+
+        <p class="promise">
+          일주일에 한 번, 많아야 두 번 보냅니다.<br>
+          그만 받고 싶으시면 답장에 한 글자만 적어 보내주세요.
+        </p>
+      </form>
+
+      <div id="thanks" role="status" aria-live="polite">
+        <p class="seal">받았습니다</p>
+        <p id="greet">고맙습니다.</p>
+        <p>다음 편지에 이름을 넣어두겠습니다.<br>
+           오늘 들어온 책 이야기부터 시작할게요.</p>
+        <p>급한 소식은 없습니다. 천천히 오셔도 됩니다.</p>
+        <p class="again"><button type="button" id="redo">다른 주소로 다시 신청하기</button></p>
+      </div>
+    </section>
+  </div>
+
+  <div class="wrap elsewhere">
+    <a href="index.html">&larr; 첫 화면</a>
+    <a href="menu.html">메뉴판 보기 &rarr;</a>
+  </div>
+
+</main>
+
+<footer>
+  <div class="wrap rise">
+    <p class="label">영업 안내</p>
+
+    <table class="hours">
+      <tr><th>평일</th><td>오후 1:00 &ndash; 밤 10:00</td></tr>
+      <tr><th>주말</th><td>오전 11:00 &ndash; 밤 10:00</td></tr>
+      <tr><th>정기휴무</th><td>매주 월요일 &mdash; 밑줄을 정리하고 새 책을 들이는 날입니다</td></tr>
+    </table>
+
+    <div class="lounge">
+      <b>취향 나누기 라운지</b> &mdash; 매주 목요일 저녁 8:00 &ndash; 10:00
+      <span>그 외 시간은 조용한 시간입니다.</span>
+    </div>
+
+    <div class="contact">
+      <div class="row"><span class="k">주소</span>서울 마포구 연희로 27, 2층</div>
+      <div class="row"><span class="k">전화</span><a href="tel:023331978">02-333-1978</a></div>
+      <div class="row"><span class="k">이메일</span><a href="mailto:hello@underlinebooks.kr">hello@underlinebooks.kr</a></div>
+      <div class="row"><span class="k">인스타그램</span><a href="https://instagram.com">@underline.books</a></div>
+      <div class="row"><span class="k">소식받기</span><a href="subscribe.html">underlinebooks.kr/letter</a></div>
+      <p class="stair">2층이라 간판이 잘 안 보입니다. 1층 세탁소 옆 계단으로 올라오시면 됩니다.</p>
+    </div>
+
+    <p class="sig">밑줄 책방</p>
+  </div>
+</footer>
+
+<script>
+  (function(){
+    var form   = document.getElementById('signup');
+    var thanks = document.getElementById('thanks');
+    var greet  = document.getElementById('greet');
+    var fMail  = document.getElementById('f-mail');
+    var email  = document.getElementById('email');
+    var name   = document.getElementById('name');
+    var agree  = document.getElementById('agree');
+    var fAgree = document.getElementById('f-agree');
+    var go     = document.getElementById('go');
+    var locked = document.getElementById('locked');
+
+    var looksLikeMail = function(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v); };
+
+    /* 동의해야 버튼이 열림 */
+    var lock = function(){
+      go.disabled = !agree.checked;
+      locked.style.display = agree.checked ? 'none' : '';
+      if(agree.checked) fAgree.classList.remove('bad');
+    };
+    agree.addEventListener('change', lock);
+    lock();
+
+    email.addEventListener('input', function(){ fMail.classList.remove('bad'); });
+
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+
+      if(!agree.checked){
+        fAgree.classList.add('bad');
+        agree.focus();
+        return;
+      }
+
+      if(!looksLikeMail(email.value.trim())){
+        fMail.classList.add('bad');
+        email.focus();
+        return;
+      }
+
+      var who = name.value.trim();
+      greet.textContent = who
+        ? who + ' 님, 고맙습니다.'
+        : '고맙습니다.';
+
+      form.style.display = 'none';
+      thanks.classList.add('on');
+      thanks.scrollIntoView({block:'center', behavior:'smooth'});
+    });
+
+    document.getElementById('redo').addEventListener('click', function(){
+      thanks.classList.remove('on');
+      form.style.display = '';
+      fMail.classList.remove('bad');
+      fAgree.classList.remove('bad');
+      email.value   = '';
+      name.value    = '';
+      agree.checked = false;
+      lock();
+      email.focus();
+    });
+  })();
+</script>
+
+</body>
+</html>
